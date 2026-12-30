@@ -4,9 +4,9 @@
 button{width:100%;padding:16px;border:0;border-radius:12px;font:700 17px system-ui;margin-top:8px;background:#e9eef4;color:#14202b}
 #mik{background:#d71920;color:#fff}#mik.on{background:#14202b}
 pre{white-space:pre-wrap;background:#f2f5f8;padding:10px;border-radius:10px;font-size:13px}
-#teks{font-size:20px;font-weight:700;min-height:56px}iframe{width:100%;height:320px;border:1px solid #dbe4ec;border-radius:12px;margin-top:10px}</style></head><body>
+iframe{width:100%;height:320px;border:1px solid #dbe4ec;border-radius:12px;margin-top:10px}</style></head><body>
 <h2>Tes suara Kurir Boyolali</h2><pre id="info"></pre>
-<button id="mik">🎤 Tekan lalu bicara</button><p id="teks"></p>
+<button id="mik">🎤 Tekan lalu bicara</button><textarea id="teks" rows="4" placeholder="Hasil bicara muncul di sini. Bisa diketik dan diperbaiki." style="width:100%;box-sizing:border-box;font:18px system-ui;padding:12px;border-radius:12px;border:2px solid #dbe4ec;margin-top:8px"></textarea><button id="kirimBtn">📤 Kirim ke aplikasi</button><button id="hapus">Hapus teks</button>
 <button id="baca">🔊 Tes suara aplikasi</button>
 <p id="kirim">Aplikasi di bawah: menunggu tersambung…</p><iframe src="https://script.google.com/macros/s/AKfycbyeG6R6fc3KYb91npPfF-qNrkfzKj6UzB5Q_gZ6H2MjgDp4DJFXYf-O4g8s9_GodwM/exec" allow="geolocation" title="Aplikasi"></iframe>
 <script>
@@ -18,15 +18,19 @@ log('Browser: '+(/iPhone|iPad/.test(navigator.userAgent)?'iPhone/iPad':/Android/
 addEventListener('message',e=>{if(!/\.googleusercontent\.com$/.test(new URL(e.origin).hostname)||!e.data)return;
 if(e.data.type==='kb-siap'){app=e.source;asal=e.origin;$('kirim').textContent='Aplikasi tersambung ✓'}
 if(e.data.type==='kb-diterima')$('kirim').textContent='Teks diterima aplikasi ✓'});
-$('mik').onclick=()=>{if(!R)return $('teks').textContent='HP/browser ini tidak mendukung pengenalan suara.';
-if(rec){rec.stop();return}
-rec=new R();rec.lang='id-ID';rec.interimResults=true;
-const selesai=()=>{rec=null;$('mik').className='';$('mik').textContent='🎤 Tekan lalu bicara'};
-rec.onstart=()=>{$('mik').className='on';$('mik').textContent='Mendengarkan… tekan untuk berhenti';$('teks').textContent=''};
-rec.onresult=e=>{const t=[...e.results].map(r=>r[0].transcript).join(' ');$('teks').textContent=t;
-if(e.results[e.results.length-1].isFinal){log('Hasil: '+t);if(app)app.postMessage({type:'suara-tes',text:t},asal)}};
-rec.onerror=e=>log('Gagal: '+e.error);rec.onend=selesai;
-try{rec.start()}catch(x){log('Gagal: '+x.message);selesai()}};
+let mau=false,dasar='',akhirBunyi=0;
+const tombol=on=>{$('mik').className=on?'on':'';$('mik').textContent=on?'⏹ Mendengarkan… tekan kalau sudah selesai':'🎤 Tekan lalu bicara'};
+function dengar(){rec=new R();rec.lang='id-ID';rec.interimResults=true;
+rec.onresult=e=>{akhirBunyi=Date.now();const h=e.results[e.results.length-1];$('teks').value=(dasar+' '+h[0].transcript).trim();if(h.isFinal){dasar=$('teks').value;log('Hasil: '+h[0].transcript)}};
+rec.onerror=e=>{if(e.error!=='no-speech'){mau=false;log('Gagal: '+e.error)}};
+rec.onend=()=>{if(mau&&Date.now()-akhirBunyi<15000)setTimeout(()=>{if(mau)dengar()},200);else{mau=false;tombol(false)}};
+try{rec.start()}catch(x){mau=false;tombol(false);log('Gagal: '+x.message)}}
+$('mik').onclick=()=>{if(!R)return log('HP/browser ini tidak mendukung pengenalan suara. Ketik saja di kotak.');
+if(mau){mau=false;rec.stop();tombol(false);return}
+mau=true;dasar=$('teks').value;akhirBunyi=Date.now();tombol(true);dengar()};
+$('hapus').onclick=()=>{$('teks').value='';dasar=''};
+$('kirimBtn').onclick=()=>{const t=$('teks').value.trim();if(!t)return log('Teks masih kosong.');if(!app)return log('Aplikasi belum tersambung.');app.postMessage({type:'suara-tes',text:t},asal);$('kirim').textContent='Mengirim ke aplikasi…'};
+setTimeout(()=>{if(!app)$('kirim').textContent='⚠️ Aplikasi belum tersambung. Cek: potongan di Index sudah diganti, disimpan, dan di-deploy VERSI BARU.'},25000);
 $('baca').onclick=()=>{if(!window.speechSynthesis)return log('Pembacaan suara tidak tersedia');
 const u=new SpeechSynthesisUtterance('Silakan sampaikan kebutuhan pesanan Anda.');u.lang='id-ID';u.onend=()=>log('Pembacaan selesai');speechSynthesis.cancel();speechSynthesis.speak(u)};
 </script></body></html>
