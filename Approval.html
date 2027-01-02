@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:Arial;background:#f2f6fa;margin:0;padding:20px;color:#172b3a}
+    .card{max-width:520px;margin:25px auto;background:white;padding:22px;border-radius:16px;box-shadow:0 5px 25px #0001}
+    h2{color:#0878bd;margin-bottom:5px}
+    .muted{color:#718096;font-size:13px}
+    .line{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid #eee}
+    .total{font-size:21px;font-weight:bold;color:#0878bd}
+    button{width:100%;padding:15px;border:0;border-radius:9px;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+    .yes{background:#0878bd;color:white}
+    .no{background:#eee;color:#333}
+    button:disabled{opacity:.5}
+    #message{margin-top:15px;font-weight:bold}
+  </style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+:root{--blue:#0a6fb0;--navy:#0b3556;--red:#d52b35;--line:#e3eaf1;--bg:#eef3f7}
+body{font-family:'Plus Jakarta Sans',Arial,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased}
+header{background:var(--navy);border-bottom:4px solid var(--red)}header h1{letter-spacing:-.02em}
+.card,.stat,.order{border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px #0b35560d}
+.stat{border-top:4px solid var(--blue)}.stat:nth-child(2){border-top-color:#d98200}.stat:nth-child(4){border-top-color:#16834a}
+input,select,textarea{min-height:46px;border-radius:11px;font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid #0a6fb040;border-color:var(--blue)}
+button{font-family:inherit;min-height:44px;border-radius:11px}button:focus-visible{outline:3px solid #0a6fb080}button:disabled{opacity:.5}
+.status{background:#eaf1f7;color:#23465f;border-radius:30px}
+.status[data-s^="MENUNGGU"],.status[data-s="PENAWARAN DIKIRIM"]{background:#fff1d6;color:#8a5200}
+.status[data-s="DISETUJUI"],.status[data-s="DITUGASKAN"],.status[data-s="DALAM PERJALANAN"]{background:#dcefff;color:#075a91}
+.status[data-s="SELESAI"]{background:#ddf4e6;color:#11663a}.status[data-s="DIBATALKAN"],.status[data-s="TIDAK DISETUJUI"]{background:#fde3e5;color:#97202a}
+.steps{display:flex;gap:6px;margin:0 0 14px;padding:0;list-style:none;font-size:12px;font-weight:600}.steps li{flex:1;border-top:4px solid #c9d8e4;padding-top:6px}.steps li:first-child{border-color:var(--red)}
+#orderForm .btn{width:100%;font-size:16px}
+#toast{position:fixed;left:16px;right:16px;bottom:88px;max-width:420px;margin:auto;background:var(--navy);color:#fff;padding:14px;border-radius:12px;z-index:30;display:none}
+body.busy::after{content:"Memproses…";position:fixed;top:10px;right:10px;background:var(--red);color:#fff;padding:6px 12px;border-radius:20px;z-index:31;font-size:12px}
+dialog{border:0;border-radius:18px;padding:20px;width:min(360px,92vw)}dialog::backdrop{background:#0b355699}dialog .btn{width:100%;margin:6px 0 0}
+@media(max-width:850px){aside{position:fixed;bottom:0;left:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:flex;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}aside>.btn{width:auto!important;margin:0!important}main{padding-bottom:90px}.navbtn{font-size:12px}}
+</style></head>
+<body>
+<div class="card">
+  <h2>🛵 KURIR BOYOLALI</h2>
+  <div>Lebih dari Sekadar Antar.</div>
+  <p class="muted">AMAN • TRANSPARAN • TERPERCAYA</p>
+  <hr>
+  <div id="content">Memuat rincian penawaran...</div>
+  <div id="actions" style="display:none">
+    <button class="yes" onclick="decide(true)">SETUJU</button>
+    <button class="no" onclick="decide(false)">TIDAK SETUJU</button>
+  </div>
+  <div id="message"></div>
+</div>
+
+<script>
+const id = <?!= orderId ?>;
+const token = <?!= orderToken ?>;
+let order=null;
+
+function alamat(t){const m=String(t||'').match(/^(.*?)\s*\((https:\/\/maps\.google\.com\/[^)]*)\)$/);return m?esc(m[1])+' <a href="'+esc(m[2])+'" target="_blank">📍 Peta</a>':esc(t);}
+
+function money(v){
+  return 'Rp'+Math.round(Number(v||0)).toLocaleString('id-ID');
+}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');}
+
+function row(label,value){
+  return '<div class="line"><span>'+label+'</span><b>'+value+'</b></div>';
+}
+
+function showOrder(x){
+  order=x;
+  let h='<h3>Rincian Penawaran</h3>';
+  h+=row('Nomor pesanan',x.order_id);
+  h+=row('Layanan',esc(x.service));
+  h+=row('Penjemputan',alamat(x.pickup));
+  h+=row('Tujuan',alamat(x.destination));
+  h+=row('Jarak driver ke jemput',x.distance_driver_pickup+' km');
+  h+=row('Jarak jemput ke tujuan',x.distance_pickup_destination+' km');
+  h+=row('Total jarak',x.distance_km+' km');
+  h+=row('Tarif layanan',money(x.rate)+'/km');
+  h+=row('Biaya perjalanan',money(x.travel_fee));
+
+  if(x.service==='JASTIP'&&x.jastip_fee>0)
+    h+=row('Biaya toko',money(x.jastip_fee));
+  if(['DELIVERY','EXPRESS'].includes(x.service)&&x.weight_fee>0)
+    h+=row('Biaya berat',money(x.weight_fee));
+  if(x.wait_fee>0)h+=row('Biaya tunggu',money(x.wait_fee));
+  if(x.extra_fee>0)h+=row('Biaya tambahan',money(x.extra_fee));
+  if(x.discount>0)h+=row('Diskon','-'+money(x.discount));
+  if(x.purchase_amount>0)h+=row('Dana pembelian',money(x.purchase_amount));
+  if(x.parking_toll>0)h+=row('Parkir/tol',money(x.parking_toll));
+
+  (x.driver||[]).forEach(t=>{const i=t.indexOf(': ');h+=row(esc(t.slice(0,i)),esc(t.slice(i+2)))});
+  h+=row('TOTAL TAGIHAN', '<span class="total">'+money(x.total_bill)+'</span>');
+  document.getElementById('content').innerHTML=h;
+
+  if(x.can_decide){
+    document.getElementById('actions').style.display='block';
+  }else{
+    document.getElementById('message').textContent=
+      'Penawaran ini sudah tidak dapat diproses. Status: '+x.status;
+  }
+}
+
+function loadOrder(){
+  if(!id||!token){
+    document.getElementById('content').textContent='Tautan tidak lengkap.';
+    return;
+  }
+  google.script.run
+    .withSuccessHandler(showOrder)
+    .withFailureHandler(e=>{
+      document.getElementById('content').textContent=e.message||e;
+    })
+    .getCustomerOrder(id,token);
+}
+
+function decide(yes){
+  const buttons=document.querySelectorAll('#actions button');
+  buttons.forEach(b=>b.disabled=true);
+  document.getElementById('message').textContent='Memproses keputusan...';
+
+  google.script.run
+    .withSuccessHandler(r=>{
+      document.getElementById('actions').style.display='none';
+      document.getElementById('message').textContent=
+        yes?'Penawaran berhasil disetujui. Terima kasih!':
+        'Penawaran telah ditolak.';
+      order.can_decide=false;
+    })
+    .withFailureHandler(e=>{
+      document.getElementById('message').textContent=e.message||e;
+      buttons.forEach(b=>b.disabled=false);
+    })
+    .customerDecision(id,token,yes);
+}
+
+loadOrder();
+</script>
+<div id="toast" role="status"></div><script>
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',5000)}
+window.alert=m=>toast(String(m));
+new MutationObserver(()=>document.querySelectorAll('.status').forEach(e=>e.dataset.s=e.textContent)).observe(document.body,{subtree:true,childList:true,characterData:true});
+</script></body>
+</html>

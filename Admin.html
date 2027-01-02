@@ -1,0 +1,322 @@
+<!doctype html>
+<html><head><base target="_top"><script>(f=>{Number.prototype.toLocaleString=function(l,o){return f.call(this,l,o||{maximumFractionDigits:0})}})(Number.prototype.toLocaleString)</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+:root{--navy:#0a2540;--blue:#0a6fb0;--red:#e0313c;--sun:#ffc93c;--bg:#f1f4f8;--line:#e1e8f0;--mut:#66788a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font:15px 'Plus Jakarta Sans',Arial,sans-serif}.hidden{display:none!important}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;margin:5px 0 12px;border:1.5px solid transparent;border-radius:12px;background:#f1f4f8;font:16px inherit;color:inherit}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);background:#fff}label{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.btn{min-height:44px;border:0;border-radius:12px;padding:10px 16px;margin:3px;background:#e9eff5;color:var(--navy);font-family:inherit;font-weight:800;cursor:pointer}.btn:disabled{opacity:.5}button:focus-visible{outline:3px solid var(--sun)}
+.primary{background:var(--red);color:#fff}.blue{background:var(--blue);color:#fff}.green,.yes{background:#13824a;color:#fff}.danger,.no{background:#fde3e5;color:#a11d27}
+.card{background:#fff;border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 8px 24px #0a254012}.muted{color:var(--mut);font-size:13px;line-height:1.5}
+.status{display:inline-block;padding:5px 11px;border-radius:30px;background:#e9eff5;font-size:11px;font-weight:800}
+.status[data-s^="MENUNGGU"],.status[data-s="PENAWARAN DIKIRIM"]{background:#fff0c7;color:#7a4b00}.status[data-s^="D"]{background:#dcefff;color:#075a91}.status[data-s="SELESAI"]{background:#d9f3e3;color:#11663a}.status[data-s="DIBATALKAN"],.status[data-s="TIDAK DISETUJUI"]{background:#fde3e5;color:#97202a}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;max-width:420px;margin:auto;background:var(--navy);color:#fff;padding:14px;border-radius:14px;z-index:30;display:none}
+body.busy::after{content:"Memproses…";position:fixed;top:12px;right:12px;background:var(--sun);padding:6px 12px;border-radius:20px;z-index:31;font-size:12px;font-weight:800}
+dialog{border:0;border-radius:22px;padding:22px;width:min(380px,92vw)}dialog::backdrop{background:#0a2540aa}dialog .btn{width:100%;margin:6px 0 0}
+header{background:var(--navy);color:#fff;padding:14px 22px;border-bottom:3px solid var(--sun)}header h1{font-size:18px!important}header div{font-size:12px;opacity:.65}
+.shell{display:flex;min-height:100vh}aside{width:230px;flex-shrink:0;background:var(--navy);padding:16px 12px}.brand{color:var(--sun);font-weight:800;padding:8px 10px 18px}nav{display:grid;gap:4px}
+.navbtn{border:0;background:none;color:#b8c9da;text-align:left;padding:13px;border-radius:12px;font:600 14px inherit;cursor:pointer;white-space:nowrap}.navbtn.active{background:#fff;color:var(--navy)}
+main{flex:1;min-width:0;padding:24px;max-width:1200px}h2{font-size:24px;margin:0 0 16px}h3{margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 24px #0a254012}.stat strong{display:block;font-size:30px;margin-top:6px}.stat:nth-child(1){background:var(--navy);color:#fff}.stat:nth-child(2){background:var(--sun)}
+.order{background:#fff;border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 4px 16px #0a254012;border-left:6px solid var(--blue)}.order:has(.status[data-s^="MENUNGGU"]){border-left-color:var(--sun)}.order:has(.status[data-s="SELESAI"]){border-left-color:#13824a}.order:has(.status[data-s="DIBATALKAN"]){border-left-color:var(--red)}
+.orderhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.quote{background:#f5f9ff;border-radius:16px;padding:16px;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}.toolbar{display:flex;flex-wrap:wrap;gap:8px}.toolbar input,.toolbar select{max-width:260px;background:#fff}
+.scroll{overflow:auto;background:#fff;border-radius:18px}table{border-collapse:collapse;width:100%;min-width:720px}td,th{padding:13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--mut)}
+.login{max-width:380px;margin:48px auto}.login .btn{width:100%}
+@media(max-width:850px){.shell{display:block}aside{position:fixed;left:0;right:0;bottom:0;width:auto;z-index:20;display:flex;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.brand{display:none}nav{display:flex}.navbtn{font-size:12px;padding:10px}main{padding:16px 16px 90px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}.navbtn:nth-child(1)::before{content:"📊";margin-right:10px}.navbtn:nth-child(2)::before{content:"🧾";margin-right:10px}.navbtn:nth-child(3)::before{content:"💰";margin-right:10px}.navbtn:nth-child(4)::before{content:"📈";margin-right:10px}.navbtn:nth-child(5)::before{content:"🗂️";margin-right:10px}.navbtn:nth-child(6)::before{content:"⚙️";margin-right:10px}</style><style>
+body{overflow-x:hidden}.order,.quote,main{overflow-wrap:anywhere}
+@media(max-width:850px){
+header{padding:12px 110px 12px 14px}header h1{font-size:15px!important;margin:0}
+aside{padding:4px 4px calc(4px + env(safe-area-inset-bottom));overflow:visible}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;width:100%}
+.navbtn{padding:6px 0;font-size:10px;text-align:center;white-space:normal;line-height:1.3;min-width:0}
+.navbtn::before{display:block;font-size:19px;margin:0!important}
+aside>.btn{position:fixed;top:8px;right:8px;width:auto!important;font-size:12px;z-index:21}
+main{padding:12px 10px 96px}h2{font-size:20px}.card{padding:14px;border-radius:16px}
+.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat strong{font-size:22px}
+.grid{grid-template-columns:1fr}.full{grid-column:auto}.quote{padding:12px}
+.toolbar>*{flex:1 1 100%;max-width:none}
+.actions,.order>.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.actions>*{width:100%;margin:0;min-width:0}.actions>select{grid-column:1/-1}
+.scroll{background:none;overflow:visible}table{min-width:0}table,tbody,tr,td{display:block;width:100%}
+thead,tr:has(th){display:none}tr{background:#fff;border-radius:14px;padding:8px 12px;margin-bottom:10px;box-shadow:0 4px 14px #0a254012}
+td{display:flex;justify-content:space-between;gap:12px;white-space:normal;text-align:right;padding:7px 0}
+td::before{content:attr(data-l);font-size:12px;color:#66788a;text-align:left}
+}
+</style><style>@media(max-width:850px){html,body{overflow-x:hidden}.shell{display:block}aside{position:static!important;width:100%!important;display:block!important;padding:8px!important;overflow:visible!important}aside nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.navbtn{white-space:normal!important;text-align:center!important;font-size:12px!important;padding:8px 2px!important;margin:0!important;width:100%}.navbtn::before{display:block;margin:0!important;font-size:18px}aside>.btn{width:100%!important;margin-top:6px!important}main{padding:12px!important;width:100%;min-width:0}.card,.order{padding:14px;min-width:0;overflow-wrap:anywhere}.stats{grid-template-columns:1fr 1fr!important}.grid{grid-template-columns:1fr!important}.full{grid-column:auto!important}.toolbar>*{max-width:100%!important;width:100%}.actions>*{flex:1 1 45%}}</style><style>*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}img,video{max-width:100%}</style><style>body{-webkit-font-smoothing:antialiased;line-height:1.45}.muted{letter-spacing:.04em;font-weight:600}</style></head><body>
+<header><h1 style="margin:0 0 5px;font-size:23px">KURIR BOYOLALI · ADMIN</h1><div>Lebih dari Sekadar Antar. · Panel Operasional V1.5</div></header>
+<section id="login" class="card login"><h2>Masuk Admin</h2><label>PIN ADMIN</label><input id="pin" type="password" placeholder="Masukkan PIN"><button class="btn primary" onclick="login()">Masuk Dashboard</button><p class="muted">Akses tindakan admin diverifikasi di server.</p></section>
+<div id="app" class="shell hidden"><aside><div class="brand">KURIR BOYOLALI</div><nav>
+<button class="navbtn active" onclick="tab('dashboard',this)">Dashboard</button><button class="navbtn" onclick="tab('orders',this);loadOrders()">Pesanan</button><button class="navbtn" onclick="tab('transactions',this);loadTx()">Transaksi</button><button class="navbtn" onclick="tab('reports',this);report()">Laporan</button><button class="navbtn" onclick="tab('history',this);histInit()">Input Lama</button><button class="navbtn" onclick="tab('settings',this);settings()">Pengaturan</button><button class="navbtn" onclick="tab('statistik',this);statInit()">📊 Statistik</button>
+</nav><button class="btn" style="width:100%;margin-top:20px" onclick="logout()">Keluar</button></aside>
+<main>
+<section id="dashboard"><h2>Dashboard Operasional</h2><div id="stats" class="stats"></div><div class="card" style="margin-top:15px"><h3>Pesanan terbaru</h3><div id="recent"></div></div></section>
+<section id="orders" class="hidden"><h2>Manajemen Pesanan</h2><div class="toolbar"><input id="search" placeholder="Cari nomor / customer / lokasi" oninput="renderOrders()"><select id="filter" onchange="renderOrders()"><option value="">Semua status</option></select><button class="btn blue" onclick="loadOrders()">Muat ulang</button></div><div id="ordersList"></div></section>
+<section id="transactions" class="hidden"><h2>Transaksi</h2><div id="tx"></div></section>
+<section id="reports" class="hidden"><h2>Laporan</h2><select id="per" onchange="report()"><option value="10">Hari ini</option><option value="7">Bulan ini</option><option value="0">Semua</option></select><div id="report"></div></section>
+<section id="statistik" class="hidden"><h2>Statistik Keuangan &amp; Order</h2><div class="card grid"><div><label>Periode</label><select id="stPer" onchange="statPreset()"><option value="hari">Hari ini</option><option value="pekan">7 hari terakhir</option><option value="bulan">Bulan ini</option><option value="tunggal">Satu tanggal</option><option value="custom">Pilih tanggal (kalender)</option></select></div><div><label>Dari</label><input type="date" id="stDari" onchange="statUbah()"></div><div><label>Sampai</label><input type="date" id="stKe" onchange="statUbah()"></div></div><div id="statHasil"></div></section>
+<section id="history" class="hidden"><h2>Input Pesanan Lama</h2><div class="card"><p class="muted">Untuk pesanan yang sudah selesai sebelum sistem ada. Isi harga sesuai yang benar-benar ditagih.</p><form id="hf" class="grid"><div><label>Tanggal *</label><input name="date" type="date" required></div><div><label>Jam order (WIB) *</label><input name="time" type="time" required></div><div><label>Layanan *</label><select name="service"><option>BIKE</option><option>FOOD</option><option>DELIVERY</option><option>EXPRESS</option><option>JASTIP</option></select></div><div><label>Nama pelanggan *</label><input name="customer_name" type="text" required></div><div><label>WhatsApp</label><input name="customer_phone" type="tel" ></div><div><label>Penjemputan</label><input name="pickup" type="text" ></div><div><label>Tujuan</label><input name="destination" type="text" ></div><div><label>Jarak (km)</label><input name="distance_km" type="number" min="0" step="0.01"></div><div><label>Biaya jasa (Rp) *</label><input name="service_fee" type="number" min="0" required></div><div><label>Diskon (Rp)</label><input name="discount" type="number" min="0"></div><div><label>Dana pembelian (Rp)</label><input name="purchase_amount" type="number" min="0"></div><div><label>Parkir/tol (Rp)</label><input name="parking_toll" type="number" min="0"></div><div><label>Driver terdaftar</label><select name="driver_id" id="hdrv"></select></div><div><label>Nama driver (jika tidak terdaftar)</label><input name="driver_name" type="text" ></div><div><label>Bagian driver (Rp)</label><input name="driver_share" type="number" min="0"></div><div><label>Pembayaran</label><select name="payment_status"><option>LUNAS</option><option>BELUM DIBAYAR</option><option>DP</option><option>MENUNGGU VERIFIKASI</option><option>REFUND</option></select></div><div><label>Metode</label><select name="payment_method"><option>CASH</option><option>TRANSFER</option><option>QRIS</option></select></div><div class="full"><label>Catatan</label><textarea name="notes"></textarea></div><div class="full"><button class="btn primary">Simpan pesanan lama</button><button type="button" class="btn hidden" id="hcancel" onclick="histReset()">Batal edit</button><p id="hmsg"></p></div></form></div><h3>Pesanan lama tersimpan</h3><div id="hlist"></div></section>
+<section id="settings" class="hidden"><h2>Pengaturan</h2><div class="card"><h3>Tambah Driver</h3><form id="df" class="grid"><div><label>Nama</label><input name="name" required></div><div><label>WhatsApp</label><input name="phone" required></div><div><label>Kendaraan</label><input name="vehicle"></div><div><label>Lokasi awal</label><input name="starting_location"></div><div class="full"><button class="btn primary">Tambah Driver</button></div></form><div id="drivers"></div></div><div class="card"><h3>Tarif dan Operasional</h3><form id="sf" class="grid"></form><button class="btn primary" onclick="saveSettings()">Simpan Pengaturan</button></div></section>
+</main></div>
+<script>
+let APP_URL='',PIN='',ORDERS=[],DRIVERS=[],SETTINGS={};const $=id=>document.getElementById(id);
+const money=x=>'Rp'+Number(x||0).toLocaleString('id-ID');function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let BUSY=0;function busy(n){BUSY+=n;document.body.classList.toggle('busy',BUSY>0)}
+function call(f,...a){busy(1);return new Promise((ok,no)=>google.script.run.withSuccessHandler(r=>{busy(-1);ok(r)}).withFailureHandler(e=>{busy(-1);no(e)})[f](...a))}
+function dialog(title,html){const d=document.createElement('dialog');d.innerHTML=`<form method="dialog"><h3>${esc(title)}</h3>${html}<button class="btn primary" value="ok">OK</button><button class="btn" value="">Tutup</button></form>`;document.body.append(d);d.showModal();return new Promise(r=>d.onclose=()=>{const v=d.returnValue?Object.fromEntries(new FormData(d.querySelector('form'))):null;d.remove();r(v)})}
+const opt=(n,l,cur)=>`<label>${n==='s'?'Status pembayaran':'Metode'}</label><select name="${n}">${l.map(v=>`<option ${v===cur?'selected':''}>${v}</option>`).join('')}</select>`;
+const PAY=['BELUM DIBAYAR','MENUNGGU VERIFIKASI','DP','LUNAS','REFUND'];
+const link=(u,t)=>u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">${t}</a></p>`:'';
+async function login(){PIN=$('pin').value;try{let x=await call('getInitialData',PIN);APP_URL=x.appUrl;DRIVERS=x.drivers;SETTINGS=x.settings;$('login').classList.add('hidden');$('app').classList.remove('hidden');await loadOrders();tab('dashboard',document.querySelector('.navbtn'))}catch(e){alert(e.message||e)}}
+function logout(){PIN='';ORDERS=[];$('app').classList.add('hidden');$('login').classList.remove('hidden');$('pin').value=''}
+function tab(id,b){['dashboard','orders','transactions','reports','statistik','history','settings','saldo'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active')}
+async function loadOrders(){try{ORDERS=await call('adminListOrders',PIN);const f=$('filter'),old=f.value;f.innerHTML='<option value="">Semua status</option>'+[...new Set(ORDERS.map(x=>x.status))].sort().map(s=>`<option>${esc(s)}</option>`).join('');f.value=old;renderOrders();renderDashboard()}catch(e){alert(e.message||e)}}
+function renderDashboard(){const total=ORDERS.length,waiting=ORDERS.filter(x=>x.status==='MENUNGGU HITUNG TARIF').length,quotes=ORDERS.filter(x=>x.status==='PENAWARAN DIKIRIM').length,active=ORDERS.filter(x=>['DISETUJUI','DITUGASKAN','DALAM PERJALANAN'].includes(x.status)).length;
+$('stats').innerHTML=[['Total pesanan',total],['Menunggu tarif',waiting],['Menunggu persetujuan',quotes],['Pesanan aktif',active]].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');
+$('recent').innerHTML=ORDERS.slice(0,5).map(o=>`<div class="order"><b>${esc(o.order_id)}</b> · ${esc(o.customer_name)} <span class="status">${esc(o.status)}</span><div class="muted">${esc(o.service)} · ${esc(o.pickup)} → ${esc(o.destination)}</div></div>`).join('')||'<p class="muted">Belum ada pesanan.</p>'}
+function renderOrders(){const q=($('search').value||'').toLowerCase(),f=$('filter').value;let rows=ORDERS.filter(o=>(!f||o.status===f)&&[o.order_id,o.customer_name,o.customer_phone,o.pickup,o.destination].join(' ').toLowerCase().includes(q));$('ordersList').innerHTML='';rows.forEach(o=>{const d=document.createElement('div');d.className='order';d.innerHTML=`<div class="orderhead"><b>${esc(o.order_id)} · ${esc(o.customer_name)}</b><span class="status">${esc(o.status)}</span></div><p>${esc(o.service)} · ${esc(o.pickup)} → ${esc(o.destination)}</p><div class="muted">WA ${esc(o.customer_phone)} · ${money(o.total_bill)} · ${esc(o.scheduled_at||'Segera')}</div><div class="actions"></div><div class="editor"></div>`;const a=d.querySelector('.actions');
+if(o.driver_id||o.driver_name)a.append(btn('🧾 Nota WA pelanggan',async()=>{try{const u=await call('adminNotaWa',o.order_id,PIN);dialog('Nota pelanggan',link(u,'Kirim via WhatsApp'))}catch(e){alert(e.message||e)}},'blue'));
+if(o.status==='DISETUJUI'&&!o.driver_id){const ya=o.lelang!=='YA';a.append(btn(ya?'📣 Lelang ke driver':'↩ Tarik dari lelang',async()=>{try{await call('adminLelang',o.order_id,ya,PIN);await loadOrders()}catch(e){alert(e.message||e)}},ya?'green':''))}
+if(o.status==='PENAWARAN DIKIRIM'){const jawab=s=>async()=>{if(!confirm((s?'Catat SETUJU':'Catat TIDAK SETUJU')+' dari '+o.customer_name+'?'))return;try{await call('adminSetujuManual',o.order_id,s,PIN);await loadOrders()}catch(e){alert(e.message||e)}};a.append(btn('✔ Setuju via WA',jawab(true),'green'),btn('✖ Menolak via WA',jawab(false),'danger'))}
+if(['MENUNGGU HITUNG TARIF','PENAWARAN DIKIRIM'].includes(o.status))a.append(btn('Hitung / kirim penawaran',()=>quote(o,d),'primary'));
+if(['DISETUJUI','MENCARI DRIVER'].includes(o.status)){const s=document.createElement('select');s.innerHTML='<option value="">Pilih driver</option>'+DRIVERS.filter(x=>String(x.active)!=='false').map(x=>`<option value="${esc(x.driver_id)}">${esc(x.name)} · ${esc(x.vehicle)}</option>`).join('');a.append(s,btn('Tugaskan driver',async()=>{if(!s.value)return alert('Pilih driver.');try{const r=await call('adminAssignDriver',o.order_id,s.value,PIN);await loadOrders();dialog('Driver ditugaskan',link('https://wa.me/'+r.driver_phone+'?text='+encodeURIComponent(r.driver_text),'Kirim tugas via WhatsApp')+link(r.pdf_url,'Buka PDF nota driver'));}catch(e){alert(e.message||e)}},'primary'))}
+if(o.status==='DITUGASKAN')a.append(btn('Mulai perjalanan',()=>run('adminStartOrder',o.order_id),'blue'));
+if(['DITUGASKAN','DALAM PERJALANAN'].includes(o.status))a.append(btn('Selesaikan pesanan',()=>complete(o.order_id),'green'));
+if(!['SELESAI','DIBATALKAN','TIDAK DISETUJUI'].includes(o.status))a.append(btn('Batalkan',()=>cancel(o.order_id),'danger'));
+if(Number(o.flow_version)===2){const go=async(...z)=>{try{await call(...z,PIN);await loadOrders()}catch(e){alert(e.message||e)}},tanya=f=>{const v=prompt('Alasan');if(v)f(v)};
+if(['DITUGASKAN','MENUNGGU WAKTU BERANGKAT'].includes(o.status)){const s=document.createElement('select');s.innerHTML='<option value="">Driver pengganti</option>'+DRIVERS.map(x=>`<option value="${esc(x.driver_id)}">${esc(x.name)}</option>`).join('');a.append(s,btn('Alihkan',()=>s.value&&tanya(v=>go('adminAlihkan',o.order_id,s.value,v))))}
+if(o.tiba_at&&!o.wait_waived_reason&&o.status!=='DIBATALKAN')a.append(btn('Hapus biaya tunggu',()=>tanya(v=>go('adminHapusTunggu',o.order_id,v))));
+if(o.verify_json)a.append(btn('Setujui verifikasi',()=>go('adminVerifikasi',o.order_id,true),'green'),btn('Tolak verifikasi',()=>go('adminVerifikasi',o.order_id,false),'danger'))}
+if(o.voucher_url||o.voucher_kode)a.append(btn('🎟️ Kode voucher',async()=>{try{let html=o.voucher_kode?`<p>Kode: <b>${esc(o.voucher_kode)}</b></p>`:'';if(o.voucher_url){const u=await call('adminFotoVoucher',o.order_id,PIN);html+='<img src="'+u+'" style="max-width:100%;border-radius:10px">'}else html+='<p class="muted">Tanpa foto.</p>';dialog('Kode voucher pelanggan',html)}catch(e){alert(e.message||e)}},'blue'));
+a.append(btn('Edit',()=>editOrder(o,d),'blue'),btn('PDF customer',()=>pdf(o.order_id,'CUSTOMER')));
+if(o.driver_id)a.append(btn('PDF driver',()=>pdf(o.order_id,'DRIVER')));
+if(o.status==='PENAWARAN DIKIRIM')a.append(btn('Buka tautan persetujuan',()=>{const u=APP_URL+'?page=approval&id='+encodeURIComponent(o.order_id)+'&token='+encodeURIComponent(o.order_token);window.open(u,'_blank')}));
+if(['SELESAI','DIBATALKAN','TIDAK DISETUJUI'].includes(o.status))
+  a.append(btn('Hapus',()=>deleteOrder(o.order_id),'danger'));
+$('ordersList').append(d)})}
+function btn(t,fn,c=''){const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=fn;return b}
+function quote(o,card){const box=card.querySelector('.editor');box.innerHTML=`<div class="quote"><h3>Hitung tarif · ${esc(o.order_id)}</h3><div class="grid">
+<div class="full"><label>Driver referensi (bukan penugasan)</label><select id="drv"><option value="">Pilih driver</option>${DRIVERS.filter(x=>String(x.active)!=='false').map(x=>`<option value="${esc(x.driver_id)}">${esc(x.name)} — ${esc(x.starting_location||'Lokasi belum diisi')}</option>`).join('')}</select></div>
+<div><label>Jarak driver ke jemput (km)</label><input id="a" type="number" min="0" step=".01" value="${o.distance_driver_pickup||0}"></div><div><label>Jarak jemput ke tujuan (km)</label><input id="b" type="number" min="0" step=".01" value="${o.distance_pickup_destination||0}"></div>
+<div><label>Waktu tunggu (menit)</label><input id="w" type="number" min="0" value="${o.wait_minutes||0}"></div><div><label>Uang pembelian (Rp)</label><input id="p" type="number" min="0" value="${o.purchase_amount||0}"></div>
+<div><label>Parkir/tol (Rp)</label><input id="pk" type="number" min="0" value="${o.parking_toll||0}"></div><div><label>Biaya tambahan (Rp)</label><input id="ex" type="number" min="0" value="${o.extra_fee||0}"></div>
+<div><label>Jenis promo</label><select id="pt"><option value="NOMINAL">Nominal</option><option value="PERCENT">Persen</option></select></div><div><label>Nilai promo</label><input id="pv" type="number" min="0" value="${o.promo_value||0}"></div></div>
+<p class="muted">Jarak menggunakan angka desimal. Driver referensi hanya untuk perhitungan, bukan penugasan resmi.</p><button class="btn primary" id="save">Simpan & kirim WhatsApp</button><div id="out"></div></div>`;
+
+box.querySelector('#save').onclick=async()=>{
+  const b=box.querySelector('#save');
+  b.disabled=true;
+
+  // Siapkan tab WhatsApp sebelum proses asynchronous dimulai
+  const waWindow=null;
+
+  const data={
+    quote_driver_id:box.querySelector('#drv').value,
+    distance_driver_pickup:box.querySelector('#a').value,
+    distance_pickup_destination:box.querySelector('#b').value,
+    wait_minutes:box.querySelector('#w').value,
+    purchase_amount:box.querySelector('#p').value,
+    parking_toll:box.querySelector('#pk').value,
+    extra_fee:box.querySelector('#ex').value,
+    promo_type:box.querySelector('#pt').value,
+    promo_value:box.querySelector('#pv').value,
+    stops:o.stops,
+    weight_kg:o.weight_kg
+  };
+
+  try{
+    const r=await call('adminSendQuote',o.order_id,data,PIN);
+
+    box.querySelector('#out').innerHTML=
+      `<p><b>Total tagihan: ${money(r.quote.total_bill)}</b></p>
+       <p class="muted">Tautan persetujuan sudah disertakan pada pesan WhatsApp.</p>`;
+
+    box.querySelector('#out').append(
+      btn('Buka WhatsApp pelanggan',()=>{
+        if(r.whatsapp_url){
+          window.open(r.whatsapp_url,'_blank');
+        }else{
+          alert('Tautan WhatsApp tidak tersedia.');
+        }
+      },'green')
+    );
+
+    box.querySelector('#out').append(
+      btn('Buka halaman persetujuan',()=>{
+        if(r.approval_url){
+          window.open(r.approval_url,'_blank');
+        }else{
+          alert('Tautan persetujuan tidak tersedia.');
+        }
+      })
+    );
+
+    // Arahkan tab yang sudah dibuka ke WhatsApp
+    if(r.whatsapp_url && waWindow && !waWindow.closed){
+      waWindow.location.href=r.whatsapp_url;
+    }else if(waWindow && !waWindow.closed){
+      waWindow.close();
+    }
+
+    await loadOrders();dialog('Penawaran tersimpan · '+money(r.quote.total_bill),link(r.whatsapp_url,'Kirim ke WhatsApp pelanggan')+link(r.approval_url,'Lihat halaman persetujuan'));
+
+  }catch(e){
+    if(waWindow && !waWindow.closed){
+      waWindow.close();
+    }
+    alert(e.message||e);
+        b.disabled=false;
+  }
+}
+}
+function editOrder(o,card){
+const box=card.querySelector('.editor'),dt=v=>String(v||'').slice(0,16).replace(' ','T');
+const inp=(n,l,t='text',v=o[n])=>`<div><label>${l}</label><input name="${n}" type="${t}" ${t==='number'?'min="0" step="any"':''} value="${esc(v??'')}"></div>`;
+const sel=(n,l,list)=>`<div><label>${l}</label><select name="${n}">${list.map(([v,t])=>`<option value="${esc(v)}" ${String(o[n])===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
+const same=a=>a.map(v=>[v,v]);
+box.innerHTML=`<form class="quote"><h3>Edit semua data</h3><div class="grid">${inp('customer_name','Nama')}${inp('customer_phone','WhatsApp')}${sel('service','Layanan',same(['BIKE','FOOD','DELIVERY','EXPRESS','JASTIP']))}${inp('created','Waktu order','datetime-local',dt(o.created_at))}${o.status==='SELESAI'?inp('completed','Waktu selesai','datetime-local',dt(o.completed_at||o.created_at)):''}${inp('pickup','Penjemputan')}${inp('destination','Tujuan')}${inp('item_details','Detail')}${inp('notes','Catatan')}${inp('stops','Jumlah toko','number')}${inp('weight_kg','Berat (kg)','number')}${inp('distance_driver_pickup','Jarak driver ke jemput (km)','number')}${inp('distance_pickup_destination','Jarak jemput ke tujuan (km)','number')}${inp('wait_minutes','Waktu tunggu (menit)','number')}${inp('extra_fee','Biaya tambahan','number')}${inp('service_fee','Biaya jasa (termasuk tambahan)','number')}${inp('discount','Diskon','number')}${inp('purchase_amount','Dana pembelian','number')}${inp('parking_toll','Parkir/tol','number')}${sel('driver_id','Driver',[['','-'],...DRIVERS.map(d=>[d.driver_id,d.name])])}${inp('driver_name','Nama driver (jika tidak terdaftar)')}${inp('driver_share','Bagian driver (kosong = otomatis)','number',Math.abs(Number(o.driver_share||0)-(Number(o.service_fee||0)-Number(o.discount||0))*autoShare()/100)<1?'':o.driver_share)}${sel('payment_status','Pembayaran',same(PAY))}${sel('payment_method','Metode',same(['CASH','TRANSFER','QRIS']))}</div><label><input type="checkbox" name="recalc" style="width:auto;min-height:0"> Hitung ulang biaya jasa dari tarif</label><button class="btn primary">Simpan perubahan</button></form>`;
+const f=box.querySelector('form');
+f.onsubmit=async e=>{e.preventDefault();try{const r=await call('adminEditAll',o.order_id,Object.fromEntries(new FormData(f).entries()),PIN);await loadOrders();alert(r.ulang?'Tersimpan. Harga berubah, kirim ulang penawaran ke pelanggan.':'Tersimpan. Total '+money(r.total))}catch(x){alert(x.message||x)}};
+}
+async function deleteOrder(id) {
+  const yakin = confirm(
+    'PERINGATAN!\n\n' +
+    'Anda akan menghapus pesanan ' + id + '.\n\n' +
+    'Data pesanan dan transaksi terkait akan dihapus permanen.\n' +
+    'Tindakan ini tidak dapat dibatalkan.\n\n' +
+    'Apakah Anda yakin?'
+  );
+
+  if (!yakin) return;
+
+  try {
+    const r = await call('adminDeleteOrder', id, PIN);
+    alert(r.message);
+    await loadOrders();
+
+  } catch (e) {
+    alert(e.message || e);
+  }
+}
+async function run(f,id){try{await call(f,id,PIN);await loadOrders()}catch(e){alert(e.message||e)}}
+async function complete(id){const v=await dialog('Selesaikan pesanan',opt('s',PAY,'LUNAS'));if(!v)return;try{const r=await call('adminCompleteOrder',id,v.s,PIN);alert(r.message);await loadOrders()}catch(e){alert(e.message||e)}}
+async function cancel(id){const s=prompt('Alasan pembatalan');if(s===null)return;try{await call('adminCancelOrder',id,s,PIN);await loadOrders()}catch(e){alert(e.message||e)}}
+async function pdf(id,k){try{const r=await call('adminMakePdf',id,k,PIN);window.open(r.pdf_url,'_blank')}catch(e){alert(e.message||e)}}
+async function loadTx(){try{const r=await call('adminListTransactions',PIN);$('tx').innerHTML='<div class="scroll"><table><tr><th>Order</th><th>Customer</th><th>Layanan</th><th>Total</th><th>Driver</th><th>Operator</th><th>Pembayaran</th><th>Aksi</th></tr>'+r.map(x=>`<tr><td>${esc(x.order_id)}</td><td>${esc(x.customer_name)}</td><td>${esc(x.service)}</td><td>${money(x.total_bill)}</td><td>${money(x.driver_share)}</td><td>${money(x.kurir_share)}</td><td>${esc(x.payment_status)}</td><td><button class="btn blue" onclick="payment('${esc(x.order_id)}','${esc(x.payment_status)}','${esc(x.payment_method)}')">Ubah pembayaran</button></td></tr>`).join('')+'</table></div>'}catch(e){alert(e.message||e)}}
+async function payment(id,status,method){const v=await dialog('Ubah pembayaran',opt('s',PAY,status)+opt('m',['CASH','TRANSFER','QRIS'],method));if(!v)return;try{await call('adminUpdatePayment',id,v.s,v.m,PIN);await loadTx()}catch(e){alert(e.message||e)}}
+async function report(){try{let [o,t]=await Promise.all([call('adminListOrders',PIN),call('adminListTransactions',PIN)]);const n=+$('per').value,k=new Date(Date.now()+252e5).toISOString().slice(0,n),f=(l,c)=>l.filter(x=>String(x[c]).slice(0,n)===k);o=f(o,'created_at');t=f(t,'completed_at');const gross=t.reduce((a,x)=>a+Number(x.total_bill||0),0),services=t.reduce((a,x)=>a+Number(x.service_fee||0)-Number(x.discount||0),0),driver=t.reduce((a,x)=>a+Number(x.driver_share||0),0),kurir=t.reduce((a,x)=>a+Number(x.kurir_share||0),0);$('report').innerHTML=`<div class="stats"><div class="stat"><small>Total pesanan</small><strong>${o.length}</strong></div><div class="stat"><small>Transaksi selesai</small><strong>${t.length}</strong></div><div class="stat"><small>Total tagihan</small><strong>${money(gross)}</strong></div><div class="stat"><small>Pendapatan jasa bersih</small><strong>${money(services)}</strong></div><div class="stat"><small>Bagian driver</small><strong>${money(driver)}</strong></div><div class="stat"><small>Bagian KURIR BOYOLALI</small><strong>${money(kurir)}</strong></div></div>`}catch(e){alert(e.message||e)}}
+async function settings(){try{const x=await call('getInitialData',PIN);DRIVERS=x.drivers;SETTINGS=x.settings;renderDrivers();const fields=[['BIKE_RATE','Tarif BIKE/km'],['FOOD_RATE','Tarif FOOD/km'],['DELIVERY_RATE','Tarif DELIVERY REGULAR/km'],['EXPRESS_RATE','Tarif DELIVERY EXPRESS/km'],['JASTIP_RATE','Tarif perjalanan JASTIP/km'],['MIN_FEE','Tarif minimum 0–4 km'],['JASTIP_STORE_FEE','Tambahan per toko (Food & Jastip)'],['POTONGAN_TOKO','Potongan dari biaya toko (%)'],['BELANJA_WAIT_FREE','Food/Jastip: tunggu gratis per toko (menit)'],['TALANG_MAKS','Batas talangan per toko (Rp)'],['NOMOR_UJI','Nomor WA uji coba (tanpa cek GPS, tidak dicatat)'],['BIKE_WAIT_FREE','BIKE: tunggu gratis (menit)'],['BIKE_WAIT_PER_MIN','BIKE: biaya tunggu per menit'],['BUFFER_MENIT','Buffer jadwal (menit)'],['BATAS_PESAN_HARI','Batas pesan jadwal (hari)'],['MAKS_JEMPUT_KM','Maksimal jarak jemput (km)'],['BIKE_MAX_STOPS','Maksimal titik singgah'],['BIKE_MAX_TAWAR','Penawaran ulang per driver'],['BIKE_CARI_MENIT','Eskalasi bila belum ada driver (menit)'],['BIKE_INGAT_MENIT','Pengingat sebelum berangkat (menit)'],['BIKE_BATAL_BEBAS','Batal bebas setelah diterima, sebelum berangkat (1=ya, 0=tidak)'],['WAIT_FREE_BIKE','Tunggu gratis BIKE alur lama (menit)'],['WAIT_FREE_OTHER','Waktu tunggu gratis layanan lain (menit)'],['WAIT_FEE_PER_BLOCK','Biaya tunggu per blok'],['WAIT_BLOCK_MINUTES','Durasi blok tunggu (menit)'],['WEIGHT_FREE_KG','Berat gratis (kg)'],['WEIGHT_MAX_KG','Berat maksimal (kg)'],['WEIGHT_EXTRA_PER_KG','Biaya per kg di atas gratis'],['DRIVER_SHARE_PERCENT','Persentase bagian driver']];$('sf').innerHTML=fields.map(([k,l])=>`<div><label>${l}</label><input type="number" step=".01" name="${k}" value="${esc(SETTINGS[k])}"></div>`).join('')+'<div class="full"><label><input style="width:auto" type="checkbox" name="PUBLIC_ORDER_ENABLED" '+(String(SETTINGS.PUBLIC_ORDER_ENABLED)!=='false'?'checked':'')+'> Aktifkan pemesanan online</label></div>'}catch(e){alert(e.message||e)}}
+function renderDrivers(){$('drivers').innerHTML=DRIVERS.map(d=>`<div class="order"><b>${esc(d.name)}</b> · ${esc(d.phone)} · ${esc(d.vehicle)}<label>Lokasi awal</label><input id="loc-${esc(d.driver_id)}" value="${esc(d.starting_location||'')}"><button class="btn blue" onclick="saveLoc('${esc(d.driver_id)}')">Simpan lokasi</button><button class="btn" onclick="toggleDriver('${esc(d.driver_id)}',${String(d.active)!=='false'})">${String(d.active)==='false'?'Aktifkan':'Nonaktifkan'}</button></div>`).join('')||'<p class="muted">Belum ada driver.</p>'}
+async function saveLoc(id){try{await call('updateDriverLocation',id,$('loc-'+id).value,PIN);alert('Lokasi disimpan.')}catch(e){alert(e.message||e)}}
+async function toggleDriver(id,active){try{await call('setDriverActive',id,!active,PIN);await settings()}catch(e){alert(e.message||e)}}
+$('df').onsubmit=async e=>{e.preventDefault();try{await call('addDriver',Object.fromEntries(new FormData(e.target).entries()),PIN);e.target.reset();await settings()}catch(x){alert(x.message||x)}};
+async function saveSettings(){const data=Object.fromEntries(new FormData($('sf')).entries());data.PUBLIC_ORDER_ENABLED=$('sf').querySelector('[name=PUBLIC_ORDER_ENABLED]').checked;try{await call('adminSaveSettings',data,PIN);alert('Pengaturan disimpan.');await settings()}catch(e){alert(e.message||e)}}
+setInterval(async()=>{if(!PIN||document.hidden||$('dashboard').classList.contains('hidden'))return;const w=()=>ORDERS.filter(x=>x.status==='MENUNGGU HITUNG TARIF').length,n=w();await loadOrders();if(w()>n)toast('Ada pesanan baru masuk')},60000);
+$('pin').onkeydown=e=>{if(e.key==='Enter')login()};
+const isOld=o=>o.status==='SELESAI'&&(o.source==='INPUT_MANUAL'||!o.quote_sent_at);
+function histList(){const box=$('hlist');box.innerHTML='';ORDERS.filter(isOld).forEach(o=>{const d=document.createElement('div');d.className='order';d.innerHTML=`<b>${esc(String(o.created_at).slice(0,16))} · ${esc(o.customer_name)}</b><div class="muted">${esc(o.service)} · ${esc(o.pickup)} → ${esc(o.destination)} · ${money(o.total_bill)}</div>`;d.append(btn('Edit',()=>histEdit(o),'blue'),btn('Hapus',async()=>{await deleteOrder(o.order_id);if($('hf').dataset.id===o.order_id)histReset();histList()},'danger'));box.append(d)});if(!box.children.length)box.innerHTML='<p class="muted">Belum ada.</p>'}
+function histReset(){const f=$('hf');f.reset();delete f.dataset.id;histShare();$('hcancel').classList.add('hidden');f.querySelector('.primary').textContent='Simpan pesanan lama'}
+function histEdit(o){histReset();const f=$('hf');[...f.elements].forEach(el=>{if(el.name&&o[el.name]!==undefined)el.value=o[el.name]});f.elements.date.value=String(o.created_at).slice(0,10);f.elements.time.value=String(o.created_at).slice(11,16);if(f.elements.driver_id.value)f.elements.driver_name.value='';const net=Number(o.service_fee)-Number(o.discount);if(Math.abs(Number(o.driver_share)-net*autoShare()/100)<1)f.elements.driver_share.value='';histShare();f.dataset.id=o.order_id;$('hcancel').classList.remove('hidden');f.querySelector('.primary').textContent='Simpan perubahan';$('hmsg').textContent='Mengedit '+o.order_id;f.scrollIntoView({behavior:'smooth'})}
+function autoShare(){const v=SETTINGS.DRIVER_SHARE_PERCENT;return v===''||v===undefined?70:Math.min(100,Math.max(0,Number(v)||0))}
+function histShare(){const e=$('hf').elements,net=Math.max(0,Number(e.service_fee.value)-Number(e.discount.value));e.driver_share.placeholder='Otomatis '+autoShare()+'% = '+money(Math.round(net*autoShare()/100))}
+$('hf').addEventListener('input',histShare);
+function histInit(){histShare();histList();$('hdrv').innerHTML='<option value="">-</option>'+DRIVERS.map(d=>`<option value="${esc(d.driver_id)}">${esc(d.name)}</option>`).join('')}
+$('hf').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),d=Object.fromEntries(new FormData(f).entries());if(f.dataset.id)d.edit_id=f.dataset.id;b.disabled=true;try{let r=await call('adminAddHistoricalOrder',d,PIN);if(r.duplicate){if(!confirm('Sudah ada pesanan dengan tanggal, nama, dan total sama. Tetap simpan?'))return;d.force=true;r=await call('adminAddHistoricalOrder',d,PIN)}const t=d.date;histReset();f.elements.date.value=t;$('hmsg').textContent='Tersimpan: '+r.order_id;await loadOrders();histList()}catch(x){alert(x.message||x)}finally{b.disabled=false}};
+</script><div id="toast" role="status"></div><script>
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',5000)}
+window.alert=m=>toast(String(m));
+new MutationObserver(()=>document.querySelectorAll('.status').forEach(e=>e.dataset.s=e.textContent)).observe(document.body,{subtree:true,childList:true,characterData:true});
+</script><script>
+// Judul kolom tabel menjadi label kartu di HP
+new MutationObserver(()=>document.querySelectorAll('table').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tr').forEach(r=>r.querySelectorAll('td').forEach((c,i)=>{if(c.dataset.l!==(h[i]||''))c.dataset.l=h[i]||''}))})).observe(document.body,{subtree:true,childList:true});
+</script><style>.bar2{height:10px;border-radius:6px;background:#0a6fb0;margin:4px 0 12px}</style><script>
+$('reports').innerHTML='<h2>Laporan</h2><div class="card grid"><div><label>Dari</label><input type="date" id="dari"></div><div><label>Sampai</label><input type="date" id="ke"></div><div><label>Layanan</label><select id="lay"><option value="">Semua</option><option>BIKE</option><option>FOOD</option><option>DELIVERY</option><option>EXPRESS</option><option>JASTIP</option></select></div></div><div id="report"></div>';
+report=async function(){try{const r=await call('adminLaporan',$('dari').value,$('ke').value,$('lay').value,PIN);
+const bars=g=>{const a=Object.entries(g).sort((x,y)=>y[1].total-x[1].total),m=a.length?a[0][1].total||1:1;return a.map(([k,v])=>`<div><b>${esc(k)}</b> · ${v.n} order · ${money(v.total)}<div class="bar2" style="width:${Math.max(3,v.total/m*100)}%"></div></div>`).join('')||'<p class="muted">Belum ada data.</p>'};
+$('report').innerHTML='<div class="stats">'+[['Order selesai',r.n],['Omzet',money(r.omzet)],['Biaya jasa',money(r.jasa)],['Bagian driver',money(r.driver)],['Bagian Kurir Boyolali',money(r.kurir)]].map(a=>`<div class="stat">${a[0]}<strong style="font-size:20px">${a[1]}</strong></div>`).join('')+`</div><div class="card"><h3>Per layanan</h3>${bars(r.layanan)}</div><div class="card"><h3>Per driver</h3>${bars(r.perDriver)}</div><div class="card" id="setor"><h3>Setoran tunai belum diterima</h3></div>`;
+const list=Object.entries(r.setor);if(!list.length)$('setor').append('Semua sudah disetor.');
+list.forEach(([id,s])=>{const d=document.createElement('p');d.innerHTML=`<b>${esc(s.nama)}</b>: ${money(s.total)} (${s.ids.length} order) `;const b=document.createElement('button');b.className='btn green';b.textContent='Sudah diterima';b.onclick=async()=>{if(!confirm('Terima setoran '+money(s.total)+'?'))return;try{await call('adminTerimaSetoran',id,s.ids,PIN);report()}catch(e){alert(e.message||e)}};d.append(b);$('setor').append(d)})}catch(e){alert(e.message||e)}};
+['dari','ke','lay'].forEach(i=>$(i).onchange=()=>report());
+$('dari').value=$('ke').value=new Date(Date.now()+252e5).toISOString().slice(0,10);
+</script><div id="tolak" role="alert" class="hidden" style="position:sticky;top:0;z-index:25;background:#e0313c;color:#fff;padding:12px;font-weight:bold;cursor:pointer"></div><script>
+(function(){const box=$('tolak');document.body.prepend(box);let lama='';
+box.onclick=async()=>{tab('orders',document.querySelectorAll('.navbtn')[1]);await loadOrders()};
+setInterval(async()=>{if(!PIN||document.hidden)return;try{const a=await new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no).adminPeringatan(PIN));
+box.classList.toggle('hidden',!a.length);box.textContent=a.map(x=>x.teks).join(' | ');
+const k=a.map(x=>x.teks).join();if(k&&k!==lama){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.start();o.stop(c.currentTime+.6)}catch(e){}loadOrders()}lama=k}catch(e){}},30000)})();
+</script><style>
+.chips{display:flex;gap:6px;margin:8px 0}.chips .btn{flex:1;margin:0}.chips .on{background:#0a2540;color:#fff}.luar{display:none!important}
+@media(max-width:850px){header{display:flex;justify-content:space-between;align-items:center;gap:8px}header .btn{width:auto!important;position:static!important;margin:0;min-height:34px;font-size:12px}
+aside nav{display:flex!important;overflow-x:auto}.navbtn{width:auto!important;white-space:nowrap!important;flex:0 0 auto;padding:8px 12px!important}.navbtn::before{display:inline!important;margin-right:4px!important;font-size:14px}
+.order .actions>*{flex:1 1 30%;font-size:12px;padding:8px}}
+</style><script>
+(function(){
+const k=document.querySelector('aside>.btn');if(k&&innerWidth<=850)document.querySelector('header').append(k);
+const sec=$('orders'),c=document.createElement('div');c.className='chips';let pilih='Aktif';
+const grup=t=>t==='SELESAI'?'Selesai':(t==='DIBATALKAN'||t==='TIDAK DISETUJUI')?'Batal':'Aktif';
+function rapi(){sec.querySelectorAll('.order').forEach(o=>{const st=o.querySelector('.status');if(st){const h=grup(st.textContent)!==pilih;if(o.classList.contains('luar')!==h)o.classList.toggle('luar',h)}
+o.querySelectorAll('div,p').forEach(e=>{if(e.children.length||!e.textContent.includes(' → ')||!e.textContent.includes('maps.google'))return;
+e.innerHTML=e.textContent.split(' → ').map((t,i)=>{const m=t.match(/^(.*?)\s*\((https:\/\/maps\.google\.com\/[^)]*)\)/),al=(m?m[1]:t).replace(/,\s*(Kabupaten|Jawa Tengah|Indonesia)[^,]*/g,'');return '<div>'+(i?'🔴 ':'🔵 ')+esc(al)+(m?' <a href="'+esc(m[2])+'" target="_blank">📍Peta</a>':'')+'</div>'}).join('')})})}
+['Aktif','Selesai','Batal'].forEach(n=>{const b=document.createElement('button');b.type='button';b.className='btn'+(n===pilih?' on':'');b.textContent=n;b.onclick=()=>{pilih=n;[...c.children].forEach(x=>x.classList.toggle('on',x===b));rapi()};c.append(b)});
+sec.querySelector('h2').after(c);new MutationObserver(rapi).observe(sec,{childList:true,subtree:true});rapi();
+})();
+</script><script>
+(function(){
+const sec=document.createElement('section');sec.id='saldo';sec.className='hidden';$('settings').before(sec);
+const nb=document.createElement('button');nb.className='navbtn';nb.textContent='💳 Saldo';document.querySelector('.navbtn').parentNode.append(nb);
+const jalan=async(...a)=>{try{await call(...a,PIN);await muat()}catch(e){alert(e.message||e)}};
+async function muat(){try{const r=await call('adminSaldo',PIN);
+sec.innerHTML=`<h2>Saldo Driver</h2><form class="card"><label>Potongan per order (%)</label><input name="komisi" type="number" min="0" max="100" value="${r.komisi}"><label>Saldo minimum</label><input name="min" type="number" value="${r.min}"><label>Rekening / QRIS top-up</label><input name="rekening" value="${esc(r.rekening)}"><label><input type="checkbox" name="aktif" style="width:auto;min-height:0" ${r.aktif?'checked':''}> Aktifkan sistem saldo</label><button class="btn primary">Simpan</button></form><h3>Menunggu persetujuan</h3><div id="antre"></div><h3>Saldo</h3><div id="sdrv"></div>`;
+sec.querySelector('form').onsubmit=e=>{e.preventDefault();jalan('adminSaldoAtur',Object.fromEntries(new FormData(e.target).entries()))};
+const kartu=(box,html,tombol)=>{const d=document.createElement('div');d.className='card';d.innerHTML=html;tombol.forEach(([t,c,f])=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=f;d.append(b)});$(box).append(d)};
+r.antre.forEach(m=>kartu('antre',`<b>${esc(m.nama)}</b> · ${m.jenis} · ${money(Math.abs(m.jumlah))}<p>${esc(m.catatan)} ${m.bukti?`<a href="${esc(m.bukti)}" target="_blank">Lihat bukti</a>`:''}</p>`,[[m.jenis==='TARIK'?'Sudah ditransfer':'Uang masuk, setujui','green',()=>confirm('Lanjutkan?')&&jalan('adminMutasi',m.id,true)],['Tolak','danger',()=>confirm('Tolak?')&&jalan('adminMutasi',m.id,false)]]));
+r.driver.forEach(d=>kartu('sdrv',`<b>${esc(d.nama)}</b>: ${money(d.saldo)} `,[['Koreksi','',async()=>{const v=await dialog('Koreksi saldo '+d.nama,'<label>Jumlah (boleh minus)</label><input name="j" type="number"><label>Alasan</label><input name="a">');if(v)jalan('adminKoreksi',d.id,v.j,v.a)}]]))}catch(e){alert(e.message||e)}}
+nb.onclick=()=>{tab('saldo',nb);muat()};
+})();
+</script><script>
+(function(){const asli=renderDrivers;renderDrivers=function(){asli();const kotak=$('drivers');
+DRIVERS.filter(d=>d.status_daftar==='MENUNGGU').reverse().forEach(d=>{const w=document.createElement('div');w.className='order';const j=document.createElement('b');j.textContent='🆕 '+d.name+' · '+d.phone+' · '+d.nopol+' · SIM '+d.sim+' · '+d.email;w.append(j,document.createElement('br'));
+const tombol=(t,f)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=t;b.onclick=f;w.append(b,' ')};
+['foto_diri','foto_ktp','foto_sim','foto_stnk'].forEach(k=>tombol(k.replace('foto_','Foto '),async()=>{try{const u=await call('adminFotoDaftar',d.driver_id,k,PIN),i=new Image();i.src=u;i.style.maxWidth='100%';w.append(i)}catch(e){alert(e.message||e)}}));
+[['Setujui',true],['Tolak',false]].forEach(([t,y])=>tombol(t,async()=>{try{await call('adminPutusDaftar',d.driver_id,y,PIN);await settings()}catch(e){alert(e.message||e)}}));
+kotak.prepend(w)})}})();
+</script>
+<div id="pantau" style="display:none;position:fixed;inset:0;z-index:100;background:#fff;color:#14202b;overflow:auto;padding:10px"><button type="button" class="btn" id="ptTutup">← Tutup</button> <span id="ptWaktu"></span><div id="ptPeta" style="height:55vh;margin:8px 0;border-radius:12px"></div><div id="ptDaftar"></div></div>
+<button type="button" id="ptBuka" class="navbtn">🗺️ Pantau</button>
+<script>
+(function(){const g=i=>document.getElementById(i);let map,lapis,jam,fokus;
+const menu=document.querySelector('.navbtn[onclick*="orders"]');if(menu)menu.after(g('ptBuka'));
+const muatLib=()=>window.L?Promise.resolve():new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';s.onload=ok;s.onerror=no;document.head.append(c,s)});
+const titik=(p,i,t)=>{if(p)L.marker(p,{icon:L.divIcon({className:'',html:'<span style="font-size:22px">'+i+'</span>'})}).bindTooltip(document.createTextNode(t).textContent.replace(/</g,'')).addTo(lapis)};
+async function segarkan(){try{const r=await call('adminPantau',PIN);lapis.clearLayers();g('ptDaftar').textContent='';
+r.drivers.forEach(d=>titik(d.pos,d.on&&d.menit<10?'🛵':'⚪',d.nama+' · '+d.menit+' mnt lalu'));
+r.orders.slice().reverse().forEach(o=>{if(o.status!=='SELESAI'){titik(o.jemput,'🔵','Jemput '+o.pelanggan);titik(o.tujuan,'🏁','Tujuan '+o.pelanggan)}
+const d=r.drivers.find(x=>x.id===o.driverId),w=document.createElement('div');w.className='order';
+w.textContent=o.layanan+' · '+o.pelanggan+' · '+(o.driver||'belum ada driver')+' · '+o.status+(o.status==='DITUGASKAN'?(o.berangkat?' (sudah jalan)':' (BELUM jalan)'):'')+(o.verif?' · ⚠️ minta verifikasi: '+o.verif:'')+(o.status==='SELESAI'?(typeof o.meter!=='number'||isNaN(o.meter)?' · posisi selesai tidak tercatat':o.meter<=300?' · ✅ selesai di tujuan':' · ⚠️ selesai '+o.meter+' m dari tujuan'):'');
+w.onclick=()=>{const p=[d&&d.pos,o.jemput,o.tujuan].filter(Boolean);if(p.length)map.fitBounds(p,{padding:[40,40],maxZoom:16})};g('ptDaftar').append(w)});
+g('ptWaktu').textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID')}catch(e){g('ptWaktu').textContent=e.message||e}
+if(g('pantau').style.display!=='none')jam=setTimeout(segarkan,15000)}
+g('ptBuka').onclick=async()=>{if(!PIN)return alert('Masuk dulu dengan PIN admin.');await muatLib();g('pantau').style.display='block';if(!map){map=L.map('ptPeta').setView([-7.533,110.596],13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',referrerPolicy:'strict-origin-when-cross-origin'}).addTo(map);lapis=L.layerGroup().addTo(map)}map.invalidateSize();clearTimeout(jam);segarkan()};
+g('ptTutup').onclick=()=>{g('pantau').style.display='none';clearTimeout(jam)}})();
+</script>
+<script>
+(function(){
+new MutationObserver(()=>{const s=document.getElementById('saldo');if(!s||!s.querySelector('form')||document.getElementById('tq'))return;
+const d=document.createElement('div');d.id='tq';d.className='card';d.innerHTML='<h3>Tujuan top-up</h3><label>Nama pemilik rekening / DANA</label><input id="tqn"><label>Gambar QRIS usaha (opsional)</label><input id="tqf" type="file" accept="image/*"><button type="button" class="btn primary">Simpan tujuan</button>';s.querySelector('form').after(d);
+const kirim=f=>call('adminTopupAtur',$('tqn').value,f,PIN).then(()=>alert('Tersimpan')).catch(e=>alert(e.message||e));
+d.querySelector('button').onclick=()=>{const f=$('tqf').files[0];if(!f)return kirim('');const im=new Image();im.onload=()=>{const k=Math.min(1,900/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);kirim(c.toDataURL('image/jpeg',.85))};im.src=URL.createObjectURL(f)}}).observe(document.body,{childList:true,subtree:true});
+})();
+</script><script>
+(function(){
+const sf=t=>new Date(t.getTime()+7*36e5).toISOString().slice(0,10);
+window.statInit=function(){if(!$('stDari').value)statPreset()};
+window.statPreset=function(){const p=$('stPer').value,now=new Date();if(p==='hari'){$('stDari').value=$('stKe').value=sf(now)}else if(p==='pekan'){$('stDari').value=sf(new Date(now.getTime()-6*864e5));$('stKe').value=sf(now)}else if(p==='bulan'){$('stDari').value=sf(now).slice(0,8)+'01';$('stKe').value=sf(now)}else if(p==='tunggal'){$('stKe').value=$('stDari').value||sf(now)}muatStat()};
+window.statUbah=function(){if($('stPer').value!=='custom')$('stPer').value='custom';muatStat()};
+window.statHtml=function(r){const k=r.keuangan,st=(t,v)=>`<div class="stat">${t}<strong style="font-size:20px">${v}</strong></div>`;
+let h=`<div class="card"><h3>Keuangan · ${esc(r.dari)} s/d ${esc(r.sampai)}</h3><div class="stats">${st('Tarif (tanpa tunggu)',money(k.tarif))}${st('Biaya tunggu',money(k.biaya_tunggu))}${st('Diskon',money(k.diskon))}${st('Total tagihan',money(k.total_tagihan))}${st('Komisi Kurir Boyolali',money(k.komisi))}${st('Penghasilan driver',money(k.penghasilan))}</div></div>`;
+h+=`<div class="card"><h3>Order</h3><div class="stats">${st('Selesai',k.selesai)}${st('Batal',k.batal)}${st('Aktif',k.aktif)}${st('Jumlah order',k.jumlah_order)}${st('Jarak tempuh',k.km+' km')}</div></div>`;
+h+=`<div class="card"><h3>Per layanan</h3><div class="scroll"><table><tr><th>Layanan</th><th>Order</th><th>Selesai</th><th>Batal</th><th>Nilai layanan</th><th>Komisi</th><th>Penghasilan driver</th><th>Km</th></tr>${(r.layanan||[]).map(l=>`<tr><td>${esc(l.layanan)}</td><td>${l.jumlah}</td><td>${l.selesai}</td><td>${l.batal}</td><td>${money(l.tarif)}</td><td>${money(l.komisi)}</td><td>${money(l.penghasilan)}</td><td>${Math.round(l.km*10)/10}</td></tr>`).join('')||'<tr><td colspan="8">Belum ada data.</td></tr>'}</table></div></div>`;
+return h};
+window.muatStat=function(){const d=$('stDari').value,k=$('stKe').value;if(!d||!k){$('statHasil').innerHTML='<div class="card muted">Pilih tanggal dulu.</div>';return}$('statHasil').innerHTML='<div class="card muted">Menghitung…</div>';call('adminStatistik',d,k,PIN).then(r=>{$('statHasil').innerHTML=statHtml(r)}).catch(e=>{$('statHasil').innerHTML='<div class="card">⚠️ '+esc(e.message||e)+'</div>'})};
+})();
+</script></body></html>
